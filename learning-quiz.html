@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 팀에 딱 맞는 학습법 찾기</title>
+<link href="https://fonts.googleapis.com/css2?family=Gmarket+Sans:wght@300;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #161929;
+    --surface2: #1e2235;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f2ff;
+    --muted: #8890b0;
+    --accent-udemy: #a78bfa;
+    --accent-linkedin: #38bdf8;
+    --accent-coursera: #34d399;
+    --accent-warm: #fb923c;
+    --glow: rgba(167,139,250,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(167,139,250,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 80%, rgba(56,189,248,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 60% 40%, rgba(52,211,153,0.06) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+    animation: bgShift 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgShift {
+    0% { opacity: 0.8; }
+    100% { opacity: 1.2; }
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── Screens ─── */
+  .screen { display: none; animation: fadeUp 0.5s ease forwards; }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Intro Screen ─── */
+  .intro-badge {
+    display: inline-block;
+    background: rgba(167,139,250,0.15);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: var(--accent-udemy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+
+  .intro-title {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .intro-title .highlight {
+    background: linear-gradient(90deg, var(--accent-udemy), var(--accent-linkedin));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .intro-desc {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    max-width: 540px;
+  }
+
+  .platform-pills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .pill.udemy { border-color: rgba(167,139,250,0.4); color: var(--accent-udemy); background: rgba(167,139,250,0.08); }
+  .pill.linkedin { border-color: rgba(56,189,248,0.4); color: var(--accent-linkedin); background: rgba(56,189,248,0.08); }
+  .pill.coursera { border-color: rgba(52,211,153,0.4); color: var(--accent-coursera); background: rgba(52,211,153,0.08); }
+
+  .pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .info-card .num {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-udemy);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .info-card .label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--accent-udemy), #7c3aed);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 40px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Gmarket Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 40px rgba(167,139,250,0.3);
+  }
+
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px rgba(167,139,250,0.5);
+  }
+
+  .btn-arrow { font-size: 20px; transition: transform 0.3s; }
+  .btn-start:hover .btn-arrow { transform: translateX(4px); }
+
+  /* ─── Quiz Screen ─── */
+  .progress-wrap {
+    margin-bottom: 40px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .progress-count {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-udemy);
+  }
+
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-udemy), var(--accent-linkedin));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .question-category {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 16px;
+    padding: 4px 12px;
+    background: rgba(251,146,60,0.1);
+    border-radius: 100px;
+    border: 1px solid rgba(251,146,60,0.2);
+  }
+
+  .question-emoji {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .question-text {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 36px;
+    color: var(--text);
+  }
+
+  .options-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .option-btn:hover {
+    border-color: rgba(167,139,250,0.5);
+    background: rgba(167,139,250,0.08);
+    transform: translateX(4px);
+  }
+
+  .option-btn.selected {
+    border-color: var(--accent-udemy);
+    background: rgba(167,139,250,0.12);
+  }
+
+  .option-btn.correct-anim {
+    animation: selectPop 0.3s ease;
+  }
+
+  @keyframes selectPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  .option-letter {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: all 0.25s;
+    color: var(--muted);
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--accent-udemy);
+    border-color: var(--accent-udemy);
+    color: white;
+  }
+
+  .btn-next {
+    display: block;
+    width: 100%;
+    margin-top: 32px;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent-udemy), #7c3aed);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Gmarket Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 0 30px rgba(167,139,250,0.2);
+  }
+
+  .btn-next.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(167,139,250,0.4);
+  }
+
+  /* ─── Result Screen ─── */
+  .result-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .result-badge-wrap {
+    margin-bottom: 24px;
+  }
+
+  .result-platform-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin: 0 auto 20px;
+    animation: iconBounce 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes iconBounce {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+    60% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .result-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .result-title {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .result-tagline {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .result-score-bars {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+
+  .score-bar-title {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .score-platform-name {
+    font-size: 14px;
+    font-weight: 600;
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .score-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .score-bar-inner {
+    height: 100%;
+    border-radius: 100px;
+    width: 0;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .score-pct {
+    font-size: 13px;
+    font-weight: 700;
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .result-details {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+  }
+
+  .detail-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .detail-icon {
+    font-size: 22px;
+  }
+
+  .detail-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .detail-card-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .detail-tag {
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+
+  .result-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-platform {
+    flex: 1;
+    min-width: 180px;
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Gmarket Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+  }
+
+  .btn-retry {
+    flex: 1;
+    min-width: 160px;
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Gmarket Sans', sans-serif;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .btn-retry:hover {
+    border-color: rgba(255,255,255,0.3);
+    background: var(--surface2);
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* ─── Loading ─── */
+  .loading-screen {
+    text-align: center;
+    padding: 80px 20px;
+  }
+
+  .spinner {
+    width: 64px;
+    height: 64px;
+    border: 3px solid var(--surface2);
+    border-top-color: var(--accent-udemy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 32px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .loading-sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ─── Back Button ─── */
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-bottom: 32px;
+  }
+  .btn-back:hover {
+    border-color: rgba(255,255,255,0.25);
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .info-cards { grid-template-columns: repeat(3, 1fr); }
+    .result-cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ── INTRO ── -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-badge">🎯 기업 맞춤 학습 진단</div>
+    <h1 class="intro-title">
+      우리 팀의 성장에<br>
+      <span class="highlight">딱 맞는 학습법</span>은?
+    </h1>
+    <p class="intro-desc">
+      같은 교육도 어떻게 배우냐에 따라 효과가 완전히 달라져요.<br>
+      10가지 질문으로 우리 팀의 학습 스타일을 분석하고,<br>
+      가장 잘 맞는 플랫폼을 추천해드릴게요.
+    </p>
+
+    <div class="platform-pills">
+      <div class="pill udemy"><div class="pill-dot"></div> Udemy</div>
+      <div class="pill linkedin"><div class="pill-dot"></div> LinkedIn Learning</div>
+      <div class="pill coursera"><div class="pill-dot"></div> Coursera</div>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <span class="num">9</span>
+        <span class="label">가지 질문</span>
+      </div>
+      <div class="info-card">
+        <span class="num">3</span>
+        <span class="label">가지 결과</span>
+      </div>
+      <div class="info-card">
+        <span class="num">3분</span>
+        <span class="label">소요 예상</span>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">
+      진단 시작하기
+      <span class="btn-arrow">→</span>
+    </button>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div class="screen" id="screen-quiz">
+    <button class="btn-back" onclick="goBack()">← 이전으로</button>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label">진행 중</span>
+        <span class="progress-count" id="q-count">1 / 9</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width: 10%"></div>
+      </div>
+    </div>
+
+    <span class="question-category" id="q-category"></span>
+    <span class="question-emoji" id="q-emoji"></span>
+    <h2 class="question-text" id="q-text"></h2>
+
+    <div class="options-grid" id="options-container"></div>
+
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">다음 →</button>
+  </div>
+
+  <!-- ── LOADING ── -->
+  <div class="screen" id="screen-loading">
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loading-msg">결과를 분석 중이에요...</div>
+      <div class="loading-sub">잠깐만 기다려주세요 🔍</div>
+    </div>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div class="screen" id="screen-result">
+    <div class="result-header">
+      <div class="result-badge-wrap">
+        <div class="result-platform-icon" id="result-icon"></div>
+      </div>
+      <div class="result-subtitle" id="result-subtitle"></div>
+      <h1 class="result-title" id="result-title"></h1>
+      <p class="result-tagline" id="result-tagline"></p>
+    </div>
+
+    <div class="result-score-bars">
+      <div class="score-bar-title">📊 플랫폼 적합도 분석</div>
+      <div class="score-row">
+        <span class="score-platform-name" style="color: var(--accent-udemy)">Udemy</span>
+        <div class="score-bar-bg">
+          <div class="score-bar-inner" id="bar-udemy" style="background: var(--accent-udemy)"></div>
+        </div>
+        <span class="score-pct" id="pct-udemy" style="color: var(--accent-udemy)"></span>
+      </div>
+      <div class="score-row">
+        <span class="score-platform-name" style="color: var(--accent-linkedin)">LinkedIn</span>
+        <div class="score-bar-bg">
+          <div class="score-bar-inner" id="bar-linkedin" style="background: var(--accent-linkedin)"></div>
+        </div>
+        <span class="score-pct" id="pct-linkedin" style="color: var(--accent-linkedin)"></span>
+      </div>
+      <div class="score-row">
+        <span class="score-platform-name" style="color: var(--accent-coursera)">Coursera</span>
+        <div class="score-bar-bg">
+          <div class="score-bar-inner" id="bar-coursera" style="background: var(--accent-coursera)"></div>
+        </div>
+        <span class="score-pct" id="pct-coursera" style="color: var(--accent-coursera)"></span>
+      </div>
+    </div>
+
+    <div class="result-details" id="result-details"></div>
+
+    <div class="result-cta">
+      <button class="btn-platform" id="btn-platform" onclick="goToPlatform()"></button>
+      <button class="btn-retry" onclick="retryQuiz()">🔄 다시 해보기</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ──────────────────────────────────────────
+// SCORING: U = Udemy, L = LinkedIn, C = Coursera
+// ──────────────────────────────────────────
+
+const questions = [
+  {
+    category: "학습 방식",
+    emoji: "🧩",
+    text: "팀에서 새로운 기술을 익혀야 할 때, 보통 어떤 방식이 가장 잘 맞던가요?",
+    options: [
+      { text: "유튜브 강의처럼 영상으로 쭉 보면서 따라하기", scores: { U: 3, L: 1, C: 0 } },
+      { text: "짧은 영상을 틈틈이 보면서 핵심만 빠르게 습득", scores: { U: 1, L: 3, C: 0 } },
+      { text: "강의 + 퀴즈 + 과제를 순서대로 완료하는 코스", scores: { U: 0, L: 1, C: 3 } },
+      { text: "실무 프로젝트를 직접 해보면서 자연스럽게 익히기", scores: { U: 2, L: 0, C: 2 } },
+    ]
+  },
+  {
+    category: "학습 시간",
+    emoji: "⏱️",
+    text: "직원들이 교육에 쓸 수 있는 시간이 현실적으로 어느 정도인가요?",
+    options: [
+      { text: "하루 10~15분 정도, 이동 중이나 짬나는 시간에", scores: { U: 1, L: 3, C: 0 } },
+      { text: "주 1~2시간, 정해진 요일에 집중해서", scores: { U: 2, L: 1, C: 2 } },
+      { text: "한 번 시작하면 3~4시간은 몰아서 끝내고 싶어요", scores: { U: 3, L: 0, C: 1 } },
+      { text: "수개월에 걸쳐 체계적으로 커리큘럼 따라가기", scores: { U: 0, L: 0, C: 3 } },
+    ]
+  },
+  {
+    category: "교육 목적",
+    emoji: "🎯",
+    text: "교육을 새로 도입하거나 기존 교육을 바꾸려는 가장 큰 이유가 뭔가요?",
+    options: [
+      { text: "당장 업무에 필요한 스킬 하나를 빨리 채우고 싶어요", scores: { U: 3, L: 1, C: 0 } },
+      { text: "직원들 커리어 성장을 회사 차원에서 지원하고 싶어요", scores: { U: 0, L: 3, C: 1 } },
+      { text: "학위나 자격증처럼 공식적으로 인정되는 결과물이 필요해요", scores: { U: 0, L: 1, C: 3 } },
+      { text: "업계 트렌드를 따라잡고 조직 전체 역량을 올리고 싶어요", scores: { U: 1, L: 2, C: 2 } },
+    ]
+  },
+  {
+    category: "조직 문화",
+    emoji: "🏢",
+    text: "우리 팀의 분위기를 한마디로 표현한다면?",
+    options: [
+      { text: "빠르게 실행, 빠르게 배우는 스타트업 스타일", scores: { U: 3, L: 1, C: 0 } },
+      { text: "네트워크와 관계가 중요한 비즈니스 중심 문화", scores: { U: 0, L: 3, C: 1 } },
+      { text: "체계적인 프로세스와 전문성을 중시하는 문화", scores: { U: 1, L: 0, C: 3 } },
+      { text: "수평적이고 자율적으로 각자 알아서 성장하는 문화", scores: { U: 2, L: 2, C: 1 } },
+    ]
+  },
+  {
+    category: "콘텐츠 선호",
+    emoji: "📚",
+    text: "어떤 강의를 들었을 때 '이거다!' 싶으셨나요?",
+    options: [
+      { text: "현직자가 실무 노하우를 솔직하게 풀어주는 강의", scores: { U: 3, L: 2, C: 0 } },
+      { text: "LinkedIn 인플루언서나 업계 전문가가 진행하는 강의", scores: { U: 0, L: 3, C: 0 } },
+      { text: "유명 대학 교수님이나 연구진이 만든 정통 강의", scores: { U: 0, L: 0, C: 3 } },
+      { text: "이론보다 실습 위주로 따라하면 바로 결과물이 나오는 강의", scores: { U: 2, L: 1, C: 2 } },
+    ]
+  },
+  {
+    category: "관리 방식",
+    emoji: "📋",
+    text: "팀 교육을 운영할 때 어떤 방식으로 관리하고 싶으세요?",
+    options: [
+      { text: "각자 필요한 강의를 직접 찾아서 듣게 하고 싶어요", scores: { U: 3, L: 1, C: 0 } },
+      { text: "회사에서 커리큘럼을 짜서 함께 따라가게 하고 싶어요", scores: { U: 1, L: 2, C: 3 } },
+      { text: "진도와 수료율을 대시보드로 모니터링하고 싶어요", scores: { U: 1, L: 3, C: 2 } },
+      { text: "수료증이나 뱃지로 성과를 공식적으로 인정해주고 싶어요", scores: { U: 0, L: 2, C: 3 } },
+    ]
+  },
+  {
+    category: "성장 방향",
+    emoji: "🚀",
+    text: "직원들이 교육을 통해 어떻게 성장하길 바라세요?",
+    options: [
+      { text: "엑셀, 파이썬, 디자인 같은 실무 툴을 능숙하게 다루는 것", scores: { U: 3, L: 1, C: 1 } },
+      { text: "리더십, 커뮤니케이션 같은 소프트 스킬을 키우는 것", scores: { U: 0, L: 3, C: 1 } },
+      { text: "데이터 분석, AI 같은 전문 분야에서 깊이를 더하는 것", scores: { U: 1, L: 0, C: 3 } },
+      { text: "업계 네트워크를 넓히면서 커리어 전반을 키우는 것", scores: { U: 0, L: 3, C: 1 } },
+    ]
+  },
+  {
+    category: "업무 특성",
+    emoji: "💼",
+    text: "우리 회사가 주로 하는 사업이나 업무 유형은 어떤가요?",
+    options: [
+      { text: "개발, 디자인, 마케팅 등 기술 기반의 실무 중심 업무", scores: { U: 3, L: 0, C: 1 } },
+      { text: "영업, 기획, HR 등 사람과 관계 중심의 업무", scores: { U: 0, L: 3, C: 0 } },
+      { text: "연구, 분석, 전략 등 데이터와 인사이트 중심의 업무", scores: { U: 1, L: 1, C: 3 } },
+      { text: "운영, 관리, 프로세스 등 안정성이 중요한 업무", scores: { U: 1, L: 2, C: 2 } },
+    ]
+  },
+  {
+    category: "학습 완성도",
+    emoji: "🏆",
+    text: "교육이 끝났을 때 가장 중요하게 생각하는 것은?",
+    options: [
+      { text: "배운 걸 바로 다음 날 업무에 써먹을 수 있어야 해요", scores: { U: 3, L: 1, C: 0 } },
+      { text: "강의를 들었다는 수료 기록이 남으면 충분해요", scores: { U: 1, L: 3, C: 1 } },
+      { text: "국제적으로 인정되는 자격증이나 수료증을 받고 싶어요", scores: { U: 0, L: 0, C: 3 } },
+      { text: "배운 내용을 팀 안에서 공유하고 함께 적용해보는 것", scores: { U: 1, L: 2, C: 2 } },
+    ]
+  }
+];
+
+const platforms = {
+  U: {
+    name: "Udemy",
+    tagline: "실무 중심형 학습 조직",
+    icon: "🎓",
+    iconBg: "linear-gradient(135deg, #a78bfa, #7c3aed)",
+    color: "--accent-udemy",
+    hex: "#a78bfa",
+    desc: "우리 팀은 실질적인 결과를 빠르게 만드는 것을 중시해요. Udemy는 현직자가 만든 수천 개의 실무 강의로, 배운 다음 날 바로 써먹을 수 있는 환경을 제공해요.",
+    strengths: ["실습 위주 강의", "합리적인 가격", "방대한 콘텐츠", "속도감 있는 학습"],
+    details: [
+      { icon: "⚡", title: "이런 팀에게 딱 맞아요", body: "당장 필요한 스킬을 빠르게 채워야 하는 팀, 실무 중심 문화의 스타트업이나 중소기업, 예산 효율을 중시하는 조직." },
+      { icon: "📌", title: "추천 활용법", body: "직원별로 필요한 강의를 직접 선택하게 하거나, HR팀이 직군별 핵심 강의 리스트를 큐레이션해서 공유하면 효과적이에요." },
+      { icon: "💡", title: "기억하세요", body: "Udemy는 강의 품질이 강사마다 다를 수 있어요. 수강 후기와 평점을 꼼꼼히 확인하고, 팀에서 먼저 들어본 뒤 추천하는 방식을 권장해요." }
+    ],
+    url: "https://udemy.wjtb.co.kr/main.html"
+  },
+  L: {
+    name: "LinkedIn Learning",
+    tagline: "커리어 성장 지원형 학습 조직",
+    icon: "🔗",
+    iconBg: "linear-gradient(135deg, #38bdf8, #0284c7)",
+    color: "--accent-linkedin",
+    hex: "#38bdf8",
+    desc: "우리 팀은 개인의 커리어 성장과 조직의 성장을 함께 추구해요. LinkedIn Learning은 비즈니스 스킬부터 리더십까지, 커리어 전반을 지원하는 콘텐츠가 강점이에요.",
+    strengths: ["비즈니스 & 소프트 스킬", "LinkedIn 연동", "체계적인 학습 경로", "수료 기록 관리"],
+    details: [
+      { icon: "⚡", title: "이런 팀에게 딱 맞아요", body: "리더십, 커뮤니케이션, 영업 등 소프트 스킬 교육이 필요한 팀, 직원 커리어 개발을 공식 복지로 제공하고 싶은 HR 담당자, 팀 학습 현황을 추적하고 싶은 관리자." },
+      { icon: "📌", title: "추천 활용법", body: "LinkedIn 프로필과 연동되어 수료증이 자동으로 등록되기 때문에, 직원 성장의 공식 기록으로 활용하면 좋아요. 'Learning Path'로 직군별 커리큘럼을 설계해보세요." },
+      { icon: "💡", title: "기억하세요", body: "LinkedIn Learning은 Microsoft 365와 통합되어 있어서, MS 제품군을 쓰는 조직이라면 더욱 시너지가 나요. 콘텐츠는 기술 실습보다 비즈니스 이론 중심이에요." }
+    ],
+    url: "https://linkedinlearningpartner.wjtb.co.kr/?_gl=1*147klfp*_ga*MTIyMzUxNDE3LjE3Nzc0MjQ0MTY.*_ga_NS6LJXNK0S*czE3NzgxMTAwNTkkbzEwJGcxJHQxNzc4MTEwMDYxJGo1OCRsMCRoMA.."
+  },
+  C: {
+    name: "Coursera",
+    tagline: "전문성 심화형 학습 조직",
+    icon: "🎖️",
+    iconBg: "linear-gradient(135deg, #34d399, #059669)",
+    color: "--accent-coursera",
+    hex: "#34d399",
+    desc: "우리 팀은 깊이 있는 전문성과 공신력 있는 결과물을 중시해요. Coursera는 MIT, Google, IBM 등 세계 최고 기관과 협력해 체계적인 자격증 과정을 제공해요.",
+    strengths: ["대학 & 기업 파트너십", "공식 자격증", "체계적인 커리큘럼", "심화 전문 교육"],
+    details: [
+      { icon: "⚡", title: "이런 팀에게 딱 맞아요", body: "데이터, AI, 클라우드 등 전문 기술 인재를 체계적으로 양성하고 싶은 팀, 직원 역량 개발의 ROI를 공식적으로 증명해야 하는 조직, 장기적인 인재 육성 프로그램을 구축하려는 기업." },
+      { icon: "📌", title: "추천 활용법", body: "Google Data Analytics, IBM AI Engineering 같은 전문 자격증 과정을 직군별로 지정해서 이수하게 하거나, 교육비 지원 제도와 연계해 체계적인 육성 프로그램을 만들어보세요." },
+      { icon: "💡", title: "기억하세요", body: "Coursera는 수료에 몇 주~몇 달이 걸리는 과정이 많아요. 단기 성과보다 장기 투자 관점으로 접근해야 해요. 직원 동기 유지를 위한 스터디 그룹 운영을 추천해요." }
+    ],
+    url: "https://wjskillone.wjtb.co.kr/"
+  }
+};
+
+// ──────────────────────────────────────────
+let currentQ = 0;
+let answers = [];      // stores selectedOption index per question
+let scoreHistory = []; // stores {U,L,C} snapshot before each answer
+let scores = { U: 0, L: 0, C: 0 };
+let selectedOption = null;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  el.classList.remove('active');
+  void el.offsetWidth;
+  el.classList.add('active');
+}
+
+function startQuiz() {
+  currentQ = 0;
+  answers = [];
+  scoreHistory = [];
+  scores = { U: 0, L: 0, C: 0 };
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function goBack() {
+  if (currentQ === 0) {
+    showScreen('intro');
+    return;
+  }
+  // Restore scores to before the previous answer was added
+  currentQ--;
+  answers.pop();
+  scores = { ...scoreHistory.pop() };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  selectedOption = null;
+
+  document.getElementById('q-count').textContent = `${currentQ + 1} / ${questions.length}`;
+  document.getElementById('progress-fill').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+  document.getElementById('q-category').textContent = q.category;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `
+      <div class="option-letter">${letters[i]}</div>
+      <span>${opt.text}</span>
+    `;
+    btn.onclick = () => selectOption(i, btn);
+    container.appendChild(btn);
+  });
+
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.classList.remove('visible');
+  nextBtn.textContent = currentQ === questions.length - 1 ? '결과 보기 🎉' : '다음 →';
+}
+
+function selectOption(idx, btn) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected', 'correct-anim');
+  selectedOption = idx;
+  document.getElementById('btn-next').classList.add('visible');
+}
+
+function nextQuestion() {
+  if (selectedOption === null) return;
+  const q = questions[currentQ];
+  const s = q.options[selectedOption].scores;
+  // Save score state before applying
+  scoreHistory.push({ ...scores });
+  scores.U += s.U;
+  scores.L += s.L;
+  scores.C += s.C;
+  answers.push(selectedOption);
+
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showLoadingThenResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showLoadingThenResult() {
+  showScreen('loading');
+  const msgs = ['응답을 분석하고 있어요...', '학습 패턴을 파악 중이에요...', '최적의 플랫폼을 찾는 중이에요...'];
+  let mi = 0;
+  const interval = setInterval(() => {
+    mi = (mi + 1) % msgs.length;
+    document.getElementById('loading-msg').textContent = msgs[mi];
+  }, 800);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    showResult();
+  }, 2400);
+}
+
+function showResult() {
+  const total = scores.U + scores.L + scores.C;
+  const pcts = {
+    U: Math.round((scores.U / total) * 100),
+    L: Math.round((scores.L / total) * 100),
+    C: Math.round((scores.C / total) * 100)
+  };
+
+  // Normalize to 100
+  const pctKeys = Object.keys(pcts);
+  let sum = pcts.U + pcts.L + pcts.C;
+  if (sum !== 100) pcts[pctKeys[0]] += (100 - sum);
+
+  const winner = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+  const p = platforms[winner];
+
+  // Update DOM
+  const icon = document.getElementById('result-icon');
+  icon.textContent = p.icon;
+  icon.style.background = p.iconBg;
+
+  document.getElementById('result-subtitle').textContent = '우리 팀에게 추천하는 플랫폼';
+  document.getElementById('result-title').textContent = p.name;
+  document.getElementById('result-tagline').textContent = `"${p.tagline}"\n\n${p.desc}`;
+  document.getElementById('result-tagline').style.whiteSpace = 'pre-line';
+
+  // Score bars
+  setTimeout(() => {
+    document.getElementById('bar-udemy').style.width = pcts.U + '%';
+    document.getElementById('bar-linkedin').style.width = pcts.L + '%';
+    document.getElementById('bar-coursera').style.width = pcts.C + '%';
+    document.getElementById('pct-udemy').textContent = pcts.U + '%';
+    document.getElementById('pct-linkedin').textContent = pcts.L + '%';
+    document.getElementById('pct-coursera').textContent = pcts.C + '%';
+  }, 400);
+
+  // Strengths tags
+  const tagColors = {
+    U: { border: 'rgba(167,139,250,0.4)', color: 'var(--accent-udemy)', bg: 'rgba(167,139,250,0.1)' },
+    L: { border: 'rgba(56,189,248,0.4)', color: 'var(--accent-linkedin)', bg: 'rgba(56,189,248,0.1)' },
+    C: { border: 'rgba(52,211,153,0.4)', color: 'var(--accent-coursera)', bg: 'rgba(52,211,153,0.1)' }
+  }[winner];
+
+  const details = document.getElementById('result-details');
+  details.innerHTML = '';
+
+  // Strengths card
+  const strengthCard = document.createElement('div');
+  strengthCard.className = 'detail-card';
+  strengthCard.innerHTML = `
+    <div class="detail-card-header">
+      <span class="detail-icon">✨</span>
+      <span class="detail-card-title">${p.name}의 강점</span>
+    </div>
+    <div class="detail-tags">
+      ${p.strengths.map(s => `<span class="detail-tag" style="border-color: ${tagColors.border}; color: ${tagColors.color}; background: ${tagColors.bg}">${s}</span>`).join('')}
+    </div>
+  `;
+  details.appendChild(strengthCard);
+
+  p.details.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'detail-card';
+    card.innerHTML = `
+      <div class="detail-card-header">
+        <span class="detail-icon">${d.icon}</span>
+        <span class="detail-card-title">${d.title}</span>
+      </div>
+      <div class="detail-card-body">${d.body}</div>
+    `;
+    details.appendChild(card);
+  });
+
+  // CTA button
+  const btn = document.getElementById('btn-platform');
+  btn.textContent = `${p.name} 알아보기 →`;
+  btn.style.background = p.iconBg;
+  btn.style.color = 'white';
+  btn.dataset.url = p.url;
+
+  showScreen('result');
+}
+
+function goToPlatform() {
+  const url = document.getElementById('btn-platform').dataset.url;
+  window.open(url, '_blank');
+}
+
+function retryQuiz() {
+  startQuiz();
+}
+</script>
+
+</body>
+</html>
